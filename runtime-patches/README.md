@@ -23,3 +23,7 @@ that submodule's highest, with a line here.
   high resolution, each of its texels was a patch of the screen's pixels, blended into the next only across one pixel
   at its edge, so every texel showed as a hard-edged square, where a console blends the map across a whole texel
   (issue 186). The screen and anything as wide are sampled as before.
+- `rt64-3-shade-across-the-screen-on-d3d12.patch`: the same blend of a vertex's shade across the screen as
+  `rt64-1`, in the text RT64 builds its D3D12 shaders from as the game draws (`RasterShader::generateShaderText`):
+  D3D12 compiles each specialized shader from that text, where Vulkan and the web specialize the shaders `rt64-1`
+  changes, so with D3D12 the sky was still deep blue down to the far hills (issue 224).
